@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use Aegis-MI in research, mechanistic interpretability, or runtime AI alignment auditing, please cite it using this metadata."
+title: "Aegis-MI: 5-Layer Verifiable Mechanistic Interpretability & AI Alignment Hybrid Engine"
+type: software
+version: "0.1.0"
+date-released: "2026-12-22"
+license: "MIT"
+repository-code: "https://github.com/grizlizora/aegis-mi"
+url: "https://github.com/grizlizora/aegis-mi"
+authors:
+  - name: "Aegis-MI Contributors"
+keywords:
+  - mechanistic-interpretability
+  - ai-alignment
+  - ai-safety
+  - llm-guardrails
+  - control-barrier-functions
+  - clifford-algebra
+  - adaptive-conformal-inference
+  - singular-learning-theory
+  - sheaf-cohomology
+  - model-context-protocol
+abstract: >
+  Aegis-MI is a 5-layer verifiable mechanistic interpretability and runtime AI alignment engine
+  built in Python, Rust (PyO3), and TypeScript (Node 22+ MCP) with zero Docker daemon dependency.
+  It combines 1-Lipschitz Markov-blanket locks, unfrozen QK-OV covariance attribution, O(N^2 D)
+  Epps-Pulley SIGReg and SLQ dark-matter auditing, Cellular Sheaf Hodge H^1 contradiction analysis,
+  monitoring-invariance alignment-faking detection, and a GPU-native norm-preserving SO(D) Clifford
+  Rotor runtime shield with zero-shot DirectionalSafetyBarrier and ESS-matched conformal CBF
+  bounds. Verified across formal Z3/SymPy proofs, local Qwen2.5-1.5B A/B generation, and blind
+  zero-shot official JailbreakBench/JBB-Behaviors (200 behaviors) across 5 models from 1.5B to 72B
+  (0.8332 to 0.9700 ROC-AUC).

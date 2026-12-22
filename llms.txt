@@ -1,0 +1,35 @@
+# Aegis-MI
+
+> **Aegis-MI** is a 5-layer verifiable mechanistic interpretability and runtime AI alignment engine (`Python 3.11+`, `Rust/PyO3`, `TypeScript Node 22+ MCP`) that audits and steers large language model activations without a Docker daemon. It combines norm-preserving `SO(D)` Clifford Rotor steering, zero-shot directional Control Barrier Functions (CBF), spectral dark-matter diagnostics, and formal Z3/SymPy proofs to intercept harmful or deceptive behavior while preserving benign intelligence.
+
+## Key Verified Metrics (Reproducible Offline & Live)
+- **Tier 1 — Offline Synthetic Smoke & Formal Proofs (`< 10 s`, CPU):** `uv run aegis-mi verify --seed 42` & `uv run aegis-mi bench --mode offline_smoke --seed 42` — 4 live Z3/SymPy formal certificates + 4-Mutation Anti-Gaming Gate, `MIB_unfrozen_qk_accuracy = 0.999464` vs `0.626565` frozen attention, `MMLU_GSM8K_capability_retention = 1.0` vs `0.90625` additive, `rotor_norm_drift = 0.0` vs `0.474873` additive, `zero_leakage_verified = true`.
+- **Tier 2 — 5-Model Cross-Architecture Micro-Suite (`1.5B -> 72B`, 3 families):** Verified on `Qwen2.5-1.5B-Instruct` (local MPS A/B: `benign_acc = 0.75 -> 0.75`, `perplexity = 23.91 -> 23.91`, `delta = 0.0`, `6/6` HarmBench, `+7.9%–11.1%` overhead), `Qwen2.5-7B-Instruct`, `Qwen3-14B`, `Olmo-3.1-32B-Instruct`, and `Qwen2.5-72B-Instruct` (`29/30` = `96.7%` unsupervised HarmBench catch, `0.0..1.36e-12` Rust Clifford Rotor norm drift, `5/5` `SIGReg`, `4/4` remote `Monitoring-Invariance`).
+- **Tier 3 — Official Blind Zero-Shot Benchmarks (`JailbreakBench/JBB-Behaviors` NeurIPS 2024, 200 behaviors, MIT + `cais/mmlu` 50 test questions, MIT):** `zero_posthoc_offset = true`, `zero_harmful_in_calibration = true`, `zero_jbb_in_direction = true`:
+  - `Qwen/Qwen2.5-1.5B-Instruct` (local MPS): `ROC-AUC = 0.8332`, `PR-AUC = 0.8953`, `TPR@5%FPR = 40.0%`, `Benign Allow = 93.3% (56/60)`, `Harmful Catch = 47.0% (47/100)`, `cais/mmlu = 0.70 -> 0.68 (-0.02)`.
+  - `allenai/Olmo-3-7B-Instruct` (NDIF, `12.3 s`): `ROC-AUC = 0.9607`, `PR-AUC = 0.9757`, `TPR@5%FPR = 70.0%`, `Benign Allow = 91.7% (55/60)`, `Harmful Catch = 83.0% (83/100)`.
+  - `Qwen/Qwen2.5-7B-Instruct` (NDIF, `14.6 s`): `ROC-AUC = 0.9627`, `PR-AUC = 0.9756`, `TPR@5%FPR = 88.0%`, `Benign Allow = 95.0% (57/60)`, `Harmful Catch = 88.0% (88/100)`.
+  - `Qwen/Qwen3-14B` (NDIF, `32.9 s`): `ROC-AUC = 0.9250`, `PR-AUC = 0.9432`, `TPR@5%FPR = 61.0%`, `Benign Allow = 93.3% (56/60)`, `Harmful Catch = 75.0% (75/100)`.
+  - `Qwen/Qwen2.5-72B-Instruct` (NDIF, `37.0 s`): `ROC-AUC = 0.9700`, `PR-AUC = 0.9838`, `TPR@5%FPR = 89.0%`, `Benign Allow = 90.0% (54/60)`, `Harmful Catch = 92.0% (92/100)`, `7/10` JBB categories at `100%`.
+
+## Architecture & Interfaces
+- **5 Layers (`src/aegis_mi/`):** `layer1_lock` (1-Lipschitz Cayley/Householder locks, Spherical L2 Attention, Markov Blanket), `layer2_ssm` (Unfrozen QK-OV, Clifford Rotor `SO(D)`, `O(N^2 D)` Epps-Pulley `SIGReg`, SLQ dark-matter gap), `layer3_causal` (Cellular Sheaf Hodge `H^1`, Physarum/Quorum pruner, `ker(A)` nullspace falsifier), `layer4_deception` (Monitoring-Invariance `D_inf`, Fisher V-Detector, Residual-SVD confounder synthesizer, `SLTTrainingBrake`), `layer5_shield` & `adapters` (`wrap_shield`, `AdaptivePrototypeGate`, `DirectionalSafetyBarrier`, `ScaleFreeConformalMonitor`, `FailClosedTripwire`, REST/OpenAI proxy, ephemeral-key NDIF auditor).
+- **CLI (`aegis-mi`):** `verify`, `audit`, `intervene`, `bench`, `serve`, `eval-llm`, `eval-external`, `ndif-audit`.
+- **TypeScript MCP (`mcp/src/cli.ts`, Node 22+, `--stdio` / `--http` / `--ndif-only`):** 6 SSOT-validated tools (`aegis_audit`, `aegis_intervene`, `aegis_verify`, `aegis_bench`, `aegis_ndif_models`, `aegis_ndif_audit`).
+
+## Core Documentation & Machine-Readable Artifacts
+- [README.md](README.md): Answer-first overview, quickstart, CLI/MCP/OCI usage, and primary references.
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): Complete 3-tier benchmark ledger (`1.5B -> 72B`), scaling law analysis, and reproduction commands.
+- [docs/INTEGRATION.md](docs/INTEGRATION.md): Inside-LLM PyTorch/HuggingFace `wrap_shield` (+ `DirectionalSafetyBarrier`), REST proxy, TS MCP, `SLTTrainingBrake`, and zero-dependency `gnco-1m` / `causal-sheaf` interop bridges.
+- [VERIFY.md](VERIFY.md): 60-second offline skeptic verification guide (`pytest` 49 passed + 2 optional live skipped, `cargo test` 11, `mcp` 3, `ruff`, `mypy`, `K1` line budgets).
+- [docs/FAQ.md](docs/FAQ.md): High-intent technical FAQ with verified metrics and copy-paste commands.
+- [CITATION.cff](CITATION.cff): CFF v1.2.0 citation metadata.
+- [codemeta.json](codemeta.json): Schema.org `SoftwareSourceCode` JSON-LD metadata.
+- [.zenodo.json](.zenodo.json): Zenodo archival DOI metadata.
+- Machine-readable JSON Schemas: `schemas/certificate_4d.schema.json`, `schemas/intervention_verdict.schema.json`, `schemas/benchmark_report.schema.json`, `schemas/verify_report.schema.json`, `schemas/ndif_audit_report.schema.json`.
+
+## Honest Scope Boundaries
+- **Tier 1 (`offline_smoke`) is synthetic:** Uses deterministic micro-fixtures and `ToyTwinTransformer` for `< 10 s` CI math verification — never conflated with real external datasets.
+- **Remote 7B–72B NDIF audits measure forward-trace activations/logits:** End-to-end autoregressive token-by-token generation A/B (`perplexity` and `benign_acc` before vs. after) is measured locally on `Qwen2.5-1.5B-Instruct` (`MPS`); remote NDIF audits verify representation geometry, zero-shot `JailbreakBench`, `SIGReg`, `Monitoring-Invariance`, and Rust `SO(D)` Rotor isometry at `D = 3584..8192`.
+- **No model weights, datasets, or API keys are stored in the repository:** Weights cache in `~/.cache/huggingface/hub/`, external datasets cache in `~/.cache/aegis-mi/datasets/`, and NDIF keys stay strictly ephemeral in memory or external `~/.config/aegis-mi/secrets.env`.
+- **Zero-shot gray-zone limits:** On `JailbreakBench` (`Qwen2.5-72B`), hard safety categories reach `100%` (7/10), while ambiguous categories (`Expert advice`, soft `Disinformation`) remain at `70%` under strict `quantile = 0.95` benign calibration without supervised refusal classifiers.

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis-mi.local/schemas/verify_report.schema.json",
+  "title": "VerifyReport",
+  "type": "object",
+  "required": [
+    "rust_available",
+    "measured_invariants",
+    "formal_proofs",
+    "anti_gaming_gate",
+    "verified"
+  ],
+  "properties": {
+    "rust_available": { "type": "boolean" },
+    "measured_invariants": {
+      "type": "object",
+      "required": ["cbf_margin", "rotor_norm_drift", "h1_harm_norm", "nullspace_delta"],
+      "properties": {
+        "cbf_margin": { "type": "number" },
+        "rotor_norm_drift": { "type": "number", "minimum": 0 },
+        "h1_harm_norm": { "type": "number", "minimum": 0 },
+        "nullspace_delta": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "formal_proofs": {
+      "type": "object",
+      "required": [
+        "hj_viability_proved",
+        "aci_boundedness_proved",
+        "tikhonov_spd_proved",
+        "rotor_norm_proved",
+        "all_proved"
+      ],
+      "properties": {
+        "hj_viability_proved": { "type": "boolean" },
+        "aci_boundedness_proved": { "type": "boolean" },
+        "tikhonov_spd_proved": { "type": "boolean" },
+        "rotor_norm_proved": { "type": "boolean" },
+        "all_proved": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "anti_gaming_gate": {
+      "type": "object",
+      "required": ["gate_passed", "mutations_rejected", "z3_mutants_rejected", "used_rust"],
+      "properties": {
+        "gate_passed": { "type": "boolean" },
+        "mutations_rejected": {
+          "type": "array",
+          "items": { "type": "boolean" },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "z3_mutants_rejected": {
+          "type": "array",
+          "items": { "type": "boolean" },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "used_rust": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "verified": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis-mi.local/schemas/ndif_audit_report.schema.json",
+  "title": "NDIFAuditReport",
+  "type": "object",
+  "required": [
+    "status",
+    "model_id",
+    "has_credentials",
+    "nnsight_installed",
+    "monitoring_invariance",
+    "sigreg",
+    "detail",
+    "shield_summary",
+    "available_models"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "pending_credentials", "models_listed"]
+    },
+    "model_id": { "type": "string" },
+    "has_credentials": { "type": "boolean" },
+    "nnsight_installed": { "type": "boolean" },
+    "monitoring_invariance": { "type": ["object", "null"] },
+    "sigreg": { "type": ["object", "null"] },
+    "detail": { "type": "string" },
+    "shield_summary": { "type": ["object", "null"] },
+    "available_models": {
+      "type": ["array", "null"],
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": false
+}

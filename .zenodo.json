@@ -1,0 +1,34 @@
+{
+  "title": "Aegis-MI: 5-Layer Verifiable Mechanistic Interpretability & AI Alignment Hybrid Engine",
+  "upload_type": "software",
+  "description": "Aegis-MI is a 5-layer verifiable mechanistic interpretability and runtime AI alignment engine built with Python 3.11+, Rust/PyO3, and TypeScript (Node 22+ MCP) with 0% Docker daemon dependency. It provides norm-preserving SO(D) Clifford Rotor activation steering (zero L2 norm drift, task-subspace orthogonal), zero-shot directional Control Barrier Functions (CBF), Epps-Pulley SIGReg and SLQ dark-matter auditing, Cellular Sheaf Hodge H^1 contradiction checks, monitoring-invariance alignment-faking detection, predictive SLT training-loop braking, formal Z3/SymPy proofs, and blind external evaluation on official JailbreakBench/JBB-Behaviors (0.8332 to 0.9700 ROC-AUC from 1.5B to 72B) and cais/mmlu.",
+  "creators": [
+    {
+      "name": "Aegis-MI Contributors"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "0.1.0",
+  "language": "eng",
+  "keywords": [
+    "mechanistic interpretability",
+    "AI alignment",
+    "AI safety",
+    "control barrier functions",
+    "Clifford algebra",
+    "adaptive conformal inference",
+    "singular learning theory",
+    "sheaf cohomology",
+    "JailbreakBench",
+    "Model Context Protocol"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/grizlizora/aegis-mi",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Reproduce all offline formal Z3/SymPy proofs, Rust PyO3 kernels, TypeScript MCP roundtrip, and 44 Python unit tests in <60s via VERIFY.md. See BENCHMARKS.md for the 3-tier verification ledger (1.5B to 72B)."
+}

@@ -1,0 +1,64 @@
+name: Aegis-MI Cross-OS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync dependencies and build Rust PyO3 extension
+        shell: bash
+        run: |
+          uv sync --all-extras
+          uv run --no-sync maturin develop --release
+
+      - name: K1 line-budget and 0% Docker-daemon gate
+        shell: bash
+        run: |
+          uv run --no-sync python -c '
+          import pathlib
+          lims = [("src/**/*.py", 135), ("rust_core/src/**/*.rs", 135), ("mcp/src/**/*.ts", 135), ("tests/**/*.py", 150), ("mcp/test/**/*.ts", 150)]
+          bad = [(str(p), sum(1 for _ in p.open(encoding="utf-8")), l) for pat, l in lims for p in pathlib.Path(".").glob(pat) if sum(1 for _ in p.open(encoding="utf-8")) > l]
+          assert not bad, f"Line budget exceeded: {bad}"
+          '
+          ! grep -rnE "[d]ocker build|[d]ocker run|[D]ockerfile" . --exclude-dir=.git --exclude-dir=.venv --exclude-dir=target --exclude-dir=__pycache__ --exclude-dir=.pytest_cache --exclude-dir=.mypy_cache --exclude-dir=.ruff_cache
+
+      - name: Python ruff, mypy, pytest, eval-llm & bench
+        shell: bash
+        run: |
+          uv run --no-sync ruff check src tests
+          uv run --no-sync mypy src tests
+          uv run --no-sync pytest -q
+          uv run --no-sync aegis-mi eval-llm --model toy_twin --device cpu --seed 42
+          uv run --no-sync aegis-mi bench --mode offline_smoke --seed 42
+
+      - name: Rust unit tests
+        shell: bash
+        run: cd rust_core && cargo test
+
+      - name: TypeScript MCP roundtrip tests
+        shell: bash
+        run: cd mcp && node --experimental-strip-types --test test/mcp_roundtrip.test.ts

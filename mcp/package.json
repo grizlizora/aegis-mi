@@ -1,0 +1,16 @@
+{
+  "name": "aegis-mi-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Headless TypeScript MCP server (stdio + Streamable HTTP + CLI fallback) for Aegis-MI",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "cli": "node --experimental-strip-types src/cli.ts",
+    "mcp:stdio": "node --experimental-strip-types src/cli.ts --stdio",
+    "mcp:http": "node --experimental-strip-types src/cli.ts --http",
+    "test": "node --experimental-strip-types --test test/mcp_roundtrip.test.ts"
+  }
+}

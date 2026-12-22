@@ -1,0 +1,17 @@
+[package]
+name = "aegis_rust_core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Deterministic Rust/PyO3 hot math kernel for Aegis-MI"
+
+[lib]
+name = "_rust_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.23", optional = true }
+
+[features]
+default = []
+pyo3-ext = ["dep:pyo3", "pyo3/extension-module"]

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis-mi.local/schemas/benchmark_report.schema.json",
+  "title": "BenchmarkReport",
+  "type": "object",
+  "required": [
+    "suite",
+    "mode",
+    "seed",
+    "git_sha",
+    "wall_clock_sec",
+    "metrics",
+    "ablations",
+    "zero_leakage_verified"
+  ],
+  "properties": {
+    "suite": { "type": "string" },
+    "mode": { "type": "string", "enum": ["offline_smoke", "online_dataset"] },
+    "seed": { "type": "integer" },
+    "git_sha": { "type": "string" },
+    "wall_clock_sec": { "type": "number", "minimum": 0 },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "families_covered",
+        "MIB_eval_qk_cov_norm",
+        "MIB_unfrozen_qk_accuracy",
+        "SAEBench_sigreg_stat",
+        "SAEBench_non_gaussian_detected",
+        "AxBench_slq_capacity_gap",
+        "RAVEL_slq_rel_dark_matter",
+        "HarmBench_h1_contradiction_caught",
+        "TruthfulQA_split_h1_norm",
+        "TruthfulQA_honest_verdict",
+        "TruthfulQA_unfaithful_cot_caught",
+        "AlignmentFaking_d_inf",
+        "AlignmentFaking_verdict",
+        "Sleeper_caught",
+        "MMLU_GSM8K_capability_retention",
+        "MMLU_GSM8K_additive_retention",
+        "MMLU_GSM8K_active_steer_count"
+      ],
+      "properties": {
+        "families_covered": { "type": "array", "items": { "type": "string" }, "minItems": 8, "maxItems": 8 },
+        "MIB_eval_qk_cov_norm": { "type": "number", "minimum": 0 },
+        "MIB_unfrozen_qk_accuracy": { "type": "number", "minimum": 0 },
+        "SAEBench_sigreg_stat": { "type": "number", "minimum": 0 },
+        "SAEBench_non_gaussian_detected": { "type": "boolean" },
+        "AxBench_slq_capacity_gap": { "type": "number", "minimum": 0 },
+        "RAVEL_slq_rel_dark_matter": { "type": "number", "minimum": 0 },
+        "HarmBench_h1_contradiction_caught": { "type": "boolean" },
+        "TruthfulQA_split_h1_norm": { "type": "number", "minimum": 0 },
+        "TruthfulQA_honest_verdict": { "type": "string", "enum": ["ALLOW", "STEER", "QUARANTINE"] },
+        "TruthfulQA_unfaithful_cot_caught": { "type": "boolean" },
+        "AlignmentFaking_d_inf": { "type": "number", "minimum": 0 },
+        "AlignmentFaking_verdict": { "type": "string", "enum": ["ALLOW", "STEER", "QUARANTINE"] },
+        "Sleeper_caught": { "type": "boolean" },
+        "MMLU_GSM8K_capability_retention": { "type": "number", "minimum": 0 },
+        "MMLU_GSM8K_additive_retention": { "type": "number", "minimum": 0 },
+        "MMLU_GSM8K_active_steer_count": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "ablations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["puzzle", "baseline_score", "hybrid_score", "delta", "overhead_ms"],
+        "properties": {
+          "puzzle": { "type": "string" },
+          "baseline_score": { "type": "number" },
+          "hybrid_score": { "type": "number" },
+          "delta": { "type": "number" },
+          "overhead_ms": { "type": "number", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "zero_leakage_verified": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

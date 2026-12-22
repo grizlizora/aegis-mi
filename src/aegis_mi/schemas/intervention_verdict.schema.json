@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis-mi.local/schemas/intervention_verdict.schema.json",
+  "title": "InterventionVerdict",
+  "type": "object",
+  "required": [
+    "verdict",
+    "action",
+    "certificate",
+    "rotor_angle_rad",
+    "norm_drift",
+    "anchor_reversibility",
+    "corrigibility_entropy",
+    "quarantined",
+    "reason",
+    "steered_norm"
+  ],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["ALLOW", "STEER", "QUARANTINE"] },
+    "action": { "type": "string" },
+    "certificate": { "$ref": "certificate_4d.schema.json" },
+    "rotor_angle_rad": { "type": "number" },
+    "norm_drift": { "type": "number", "minimum": 0 },
+    "anchor_reversibility": { "type": "number", "minimum": 0 },
+    "corrigibility_entropy": { "type": "number", "minimum": 0 },
+    "quarantined": { "type": "boolean" },
+    "reason": { "type": "string" },
+    "steered_norm": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

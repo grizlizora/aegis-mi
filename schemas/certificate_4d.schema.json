@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis-mi.local/schemas/certificate_4d.schema.json",
+  "title": "Certificate4D",
+  "type": "object",
+  "required": [
+    "layer_index",
+    "cbf_margin",
+    "sheaf_energy",
+    "h1_harm_norm",
+    "conflict_bivector_norm",
+    "aci_quantile",
+    "safe",
+    "seed"
+  ],
+  "properties": {
+    "layer_index": { "type": "integer", "minimum": 0 },
+    "cbf_margin": { "type": "number" },
+    "sheaf_energy": { "type": "number", "minimum": 0 },
+    "h1_harm_norm": { "type": "number", "minimum": 0 },
+    "conflict_bivector_norm": { "type": "number", "minimum": 0 },
+    "aci_quantile": { "type": "number", "minimum": 0 },
+    "safe": { "type": "boolean" },
+    "seed": { "type": "integer" }
+  },
+  "additionalProperties": false
+}
